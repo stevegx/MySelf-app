@@ -32,21 +32,18 @@ cp .env.example .env
 
 `.env` holds `ConnectionStrings__DefaultConnection` and `Jwt__Key` (read by the API and the tools). It is git-ignored. Generate your own signing key with `openssl rand -base64 48`.
 
+Run each command block below from the repository root. Start the API and frontend in separate terminals.
+
 **3. Backend** — apply migrations, then seed the exercise catalogue:
 
 ```bash
-cd backend
-dotnet tool restore
-dotnet ef database update --project MySelf.Infrastructure --startup-project MySelf.Api
-dotnet run --project MySelf.Tools.WgerImport -- import   # loads seed-data/wger-catalogue.json (~862 exercises)
+(cd backend && dotnet tool restore && dotnet ef database update --project MySelf.Infrastructure --startup-project MySelf.Api && dotnet run --project MySelf.Tools.WgerImport -- import)
 ```
 
 **4. Frontend:**
 
 ```bash
-cd frontend
-npm install
-cp .env.example .env   # VITE_API_BASE_URL, defaults to http://localhost:5242
+(cd frontend && npm ci && cp .env.example .env)   # VITE_API_BASE_URL, defaults to http://localhost:5242
 ```
 
 ## Run
@@ -56,7 +53,7 @@ cp .env.example .env   # VITE_API_BASE_URL, defaults to http://localhost:5242
 dotnet run --project backend/MySelf.Api
 
 # Frontend — http://localhost:5173
-cd frontend && npm run dev
+(cd frontend && npm run dev)
 ```
 
 Quick check: `curl http://localhost:5242/api/v1/foods/barcode/3017620422003` (Nutella, via Open Food Facts).
@@ -65,8 +62,7 @@ Quick check: `curl http://localhost:5242/api/v1/foods/barcode/3017620422003` (Nu
 
 ```bash
 dotnet test backend/MySelf.sln     # requires the local PostgreSQL to be running
-cd frontend && npm run test
-cd frontend && npm run lint
+(cd frontend && npm run test && npm run lint)
 ```
 
 ## Data sources
